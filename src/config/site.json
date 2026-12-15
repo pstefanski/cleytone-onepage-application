@@ -1,0 +1,47 @@
+{
+  "name": "Cleytone",
+  "logo": "/logo.svg",
+  "tagline": "Rock indé — Lille",
+  "title": "Cleytone | Groupe de rock indé à Lille : sorties, clips et actus",
+  "description": "Cleytone, groupe de rock indé lillois : riffs incisifs et refrains entêtants, des Kinks à Royal Blood. Bio, album Outatime, EP, clips et actus.",
+  "heroImage": "/images/hero.webp",
+  "bio": [
+    "La musique de Cleytone, c'est comme un meuble de récup : des bases solides qui traversent les âges et un bon coup de pinceau pour lui redonner vie. Quatre gars des années 90, bercés par des parents nostalgiques des 70's, qui livrent un mélange musclé de leurs influences, des Kinks à Royal Blood.",
+    "Tout commence au début des années 2000 : Guillaume Kuchta (guitare) et Maxime Lahousse (basse), deux amis de lycée, montent un groupe, rejoints très vite par Pierre Stefanski et sa frappe puissante derrière la batterie. Après plusieurs années à enchaîner chanteurs et projets, le trio rencontre Thibaut Le Guein, dont la voix et les textes en anglais viennent cristalliser la formation. Le son de Cleytone est né : rock et rugueux.",
+    "Dans la lignée de leurs influences indé américaines, de Rival Sons aux Foo Fighters, Cleytone entend bien faire vivre sa musique sur la scène rock hexagonale en mariant riffs incisifs et refrains entêtants, une formule gagnante sur scène.",
+    "Après un premier EP autoproduit (Cleytone, 2016) et plusieurs dizaines de concerts dans le nord de la France, le groupe fait appel à ses fans pour financer l'enregistrement de son premier album. Pari réussi : Outatime sort en novembre 2018. Après une pause pendant le Covid, Cleytone revient en 2023 avec des projets plein la tête et un second EP autoproduit, sorti en septembre et accompagné d'un clip.",
+    "Du neuf avec du vieux ? Oui. Mais du neuf qui mérite sa place dans les playlists de tout bon fan de rock."
+  ],
+  "bioImage": "/images/groupe.webp",
+  "members": [
+    { "name": "Thibaut Le Guein", "role": "Chant, guitare", "photo": "/images/membre-1.webp" },
+    { "name": "Guillaume Kuchta", "role": "Guitare", "photo": "/images/membre-4.webp" },
+    { "name": "Pierre Stefanski", "role": "Batterie", "photo": "/images/membre-2.webp" },
+    { "name": "Maxime Lahousse", "role": "Basse", "photo": "/images/membre-3.webp" }
+  ],
+  "backgrounds": {
+    "musique": "/images/allee.webp",
+    "videos": "/images/mouvement.webp",
+    "actus": "/images/fenetre.webp"
+  },
+  "links": {
+    "instagram": "https://www.instagram.com/",
+    "facebook": "https://www.facebook.com/",
+    "youtube": "https://www.youtube.com/",
+    "spotify": "https://open.spotify.com/",
+    "email": "contact@exemple.fr"
+  },
+  "youtube": {
+    "channelId": "UCkLRQWWoBhmHUBaREIgHiiw"
+  },
+  "spotify": {
+    "artistId": "75I3Z2RZh4kgRcLOVURGrh",
+    "releases": []
+  },
+  "limits": {
+    "videos": 6,
+    "releases": 6,
+    "instagram": 6,
+    "facebook": 3
+  }
+}

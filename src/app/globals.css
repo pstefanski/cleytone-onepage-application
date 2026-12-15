@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0c0b10;
+  --color-ink-soft: #17151d;
+  --color-paper: #f3ede2;
+  --color-muted: #a59f94;
+  --color-accent: #ff5a36;
+
+  --font-display: var(--font-disket), ui-monospace, monospace;
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* Grain argentique par-dessus les photos */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Effets ----------
+   Tout est en CSS (animations pilotées par le scroll). Les navigateurs qui ne les
+   gèrent pas affichent simplement les photos sans mouvement. Rien ne bouge si
+   l'utilisateur a demandé à réduire les animations. */
+
+@keyframes kenburns {
+  from { transform: scale(1.14) translate3d(1.5%, 1%, 0); }
+  to   { transform: scale(1.02) translate3d(0, 0, 0); }
+}
+@keyframes hero-out {
+  to { transform: translate3d(0, 25%, 0); opacity: 0.35; }
+}
+@keyframes parallax {
+  from { transform: translate3d(0, -12%, 0); }
+  to   { transform: translate3d(0, 12%, 0); }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translate3d(0, 2.5rem, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes logo-in {
+  from { opacity: 0; transform: translate3d(0, 1.5rem, 0); filter: blur(10px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kenburns { animation: kenburns 18s ease-out both; }
+  .logo-in { animation: logo-in 1.2s cubic-bezier(.2, .7, .2, 1) 0.2s both; }
+
+  @supports (animation-timeline: view()) {
+    .hero-scroll {
+      animation: hero-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    /* L'image dépasse de 12 % en haut et en bas, et glisse moins vite que la page */
+    .parallax { animation: parallax linear both; animation-timeline: view(); }
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}

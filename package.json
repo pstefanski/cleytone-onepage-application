@@ -1,0 +1,33 @@
+{
+  "name": "cleytone-onepage",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "fetch-content": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/fetch-content.mjs",
+    "dev": "next dev",
+    "build": "npm run fetch-content && next build",
+    "preview": "npx --yes serve out",
+    "refresh:instagram": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/refresh-instagram-token.mjs"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/react-fontawesome": "^3.5.0",
+    "fast-xml-parser": "^5.12.1",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.9"
+  }
+}

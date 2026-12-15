@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+# Secrets
+.env
+.env*.local
+
+# Contenu récupéré automatiquement au build
+src/data/*.json
+public/media/
+
+_to_delete/
