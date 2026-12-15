@@ -12,9 +12,9 @@ type Props = { instagram: InstagramPost[]; facebook: FacebookPost[] };
 export default function Social({ instagram, facebook }: Props) {
   return (
     <Section id="actus" kicker="Réseaux" icon={faBullhorn} title="Les actus" background={site.backgrounds.actus}>
-      <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.4fr_1fr]">
         {/* Instagram */}
-        <div>
+        <div className="min-w-0">
           <SubHeading label="Instagram" icon={faInstagram} href={site.links.instagram} />
           {instagram.length === 0 ? (
             <EmptyState href={site.links.instagram} label="Suivez-nous sur Instagram" />
@@ -53,7 +53,7 @@ export default function Social({ instagram, facebook }: Props) {
         </div>
 
         {/* Facebook */}
-        <div>
+        <div className="min-w-0">
           <SubHeading label="Facebook" icon={faFacebookF} href={site.links.facebook} />
           {facebook.length === 0 ? (
             <EmptyState href={site.links.facebook} label="Rejoignez-nous sur Facebook" />
@@ -78,7 +78,9 @@ export default function Social({ instagram, facebook }: Props) {
                   )}
                   <div className="min-w-0">
                     <p className="text-xs text-muted">{formatDate(p.timestamp)}</p>
-                    <p className="mt-1 line-clamp-3 text-sm leading-relaxed">{p.message}</p>
+                    {p.message && (
+                      <p className="mt-1 line-clamp-3 text-sm leading-relaxed [overflow-wrap:anywhere]">{p.message}</p>
+                    )}
                   </div>
                 </a>
               ))}
