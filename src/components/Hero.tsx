@@ -22,7 +22,7 @@ export default function Hero({ latest }: { latest: Latest | null }) {
       <div
         aria-hidden
         className="absolute inset-0 mix-blend-soft-light"
-        style={{ background: "radial-gradient(70% 60% at 85% 15%, rgba(255,90,54,.55), transparent 70%)" }}
+        style={{ background: "radial-gradient(70% 60% at 85% 15%, rgba(212,115,58,.5), transparent 70%)" }}
       />
 
       {latest ? (
